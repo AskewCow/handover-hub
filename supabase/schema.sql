@@ -6,7 +6,7 @@
 -- Reset (app objects only; auth.users is left untouched)
 -- ---------------------------------------------------------------------------
 drop trigger if exists on_auth_user_created on auth.users;
-drop table if exists public.committee_members, public.messages, public.assistant_questions, public.handover_sections, public.checkin_notes,
+drop table if exists public.heartbeat, public.committee_members, public.messages, public.assistant_questions, public.handover_sections, public.checkin_notes,
   public.checkins, public.decisions, public.tasks, public.contacts, public.onboarding_completions,
   public.onboarding_steps, public.recurring_tasks, public.week_items, public.responsibilities,
   public.profiles, public.roles cascade;
@@ -239,9 +239,21 @@ language sql stable security definer set search_path = '' as $$
   select exists (select 1 from public.profiles where id = auth.uid() and member_type = 'lead');
 $$;
 
--- Called daily by /api/keepalive so the free Supabase project is never paused for inactivity.
+-- Daily keep-alive, called by /api/keepalive (Vercel cron). Free Supabase projects pause after a week
+-- without database activity, so each call writes a timestamp (see migrations/006_heartbeat.sql).
+create table public.heartbeat (
+  id int primary key default 1 check (id = 1),
+  pinged_at timestamptz not null default now(),
+  ping_count bigint not null default 0
+);
+insert into public.heartbeat (id) values (1);
+alter table public.heartbeat enable row level security;
+
 create function public.ping() returns int
-language sql stable as $$ select 1 $$;
+language sql volatile security definer set search_path = '' as $$
+  update public.heartbeat set pinged_at = now(), ping_count = ping_count + 1 where id = 1;
+  select 1;
+$$;
 grant execute on function public.ping() to anon, authenticated;
 
 -- ---------------------------------------------------------------------------
