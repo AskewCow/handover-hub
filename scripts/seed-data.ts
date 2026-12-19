@@ -106,16 +106,16 @@ export const roles: RoleSeed[] = [
       ['Book your week-1 check-in with your ambassador', 'First tasks', 7, '#/buddy'],
     ],
     contacts: [
-      ['ServiceNow', 'Adam B.', 'Sponsor, €3,000: hackathon promotion on our socials and Discord, Trinity talent pool, on-campus workshops. Our only written proposal', 12],
-      ['Superteam (Solana)', 'Pavlo K.', 'Hackathon partner: fully funded hackathons (food, venue, judges). Discussing monetary funding; they want winners to build on in Colosseum', 6],
-      ['Bobo’s Burgers (Dame Street)', 'Brian W.', 'Food for large events, about €7 a head for burger and fries. Used at two hackathons; they want large orders and Google reviews', DOC_AGE_DAYS],
+      ['ServiceNow', 'Adam B.', 'Corporate sponsor: hackathon promotion on our socials and Discord, Trinity talent pool, on-campus workshops. Our only written proposal', 12],
+      ['Superteam (Solana)', 'Pavlo K.', 'Hackathon partner: fully funded hackathons (food, venue, judges). Interested in a deeper partnership; they want winners to build on in Colosseum', 6],
+      ['Bobo’s Burgers (Dame Street)', 'Brian W.', 'Food for large events at a discounted group price. Used at two hackathons; they want large orders and Google reviews', DOC_AGE_DAYS],
       ['Innovation Hub (formerly Portal)', 'Adam B.', 'Free event space for 100, 1st floor of the Business building. Needs at least 3 weeks’ notice', 20],
       ['Red Bull', 'Unclaimed', 'Open drinks partner lead. The old campus rep gave free crates for good event photos; we haven’t reached the new rep yet', 4],
       [AMBASSADOR, 'Ambassador', 'Approves new outreach and any money or deliverables for the club', 2],
     ],
     tasks: [
       { title: 'Contact Red Bull’s new campus rep', status: 'todo', assignee: null, dueInDays: 7, contact: 'Red Bull' },
-      { title: 'Follow up on Superteam monetary funding', status: 'in_progress', assignee: 'Pavlo K.', dueInDays: 5, contact: 'Superteam (Solana)' },
+      { title: 'Follow up with Superteam on a deeper partnership', status: 'in_progress', assignee: 'Pavlo K.', dueInDays: 5, contact: 'Superteam (Solana)' },
       { title: 'Plan a ServiceNow workshop on campus', status: 'todo', assignee: 'Adam B.', dueInDays: 14, contact: 'ServiceNow' },
       { title: 'Confirm Bobo’s order for the next hackathon', status: 'todo', assignee: 'Brian W.', dueInDays: 10, contact: 'Bobo’s Burgers (Dame Street)' },
       { title: 'Shortlist alternative drinks partners', status: 'todo', assignee: null, dueInDays: 7 },
@@ -126,7 +126,7 @@ export const roles: RoleSeed[] = [
       [DOC_AGE_DAYS, 'All outreach is coordinated on Discord and approved by an ambassador', 'Stops two people contacting the same firm. The approval message also tells everyone the firm is taken.', 'Members reaching out without checking, so the same firm was contacted twice.', AMBASSADOR],
       [DOC_AGE_DAYS, 'Use the ServiceNow proposal as the template for new partners', 'It is our only written agreement and shows how to tier the offer around Co-Innovation Hacks. Ignore its pricing, which was specific to ServiceNow.', '', AMBASSADOR],
       [DOC_AGE_DAYS + 30, 'Host hackathons at the Innovation Hub', 'It is free, holds 100 people and is on campus.', '', AMBASSADOR],
-      [DOC_AGE_DAYS + 20, 'Use Bobo’s for food at large events', 'About €7 a head for burger and fries, and it worked well at two hackathons.', '', AMBASSADOR],
+      [DOC_AGE_DAYS + 20, 'Use Bobo’s for food at large events', 'Discounted group pricing for burger and fries, and it worked well at two hackathons.', '', AMBASSADOR],
     ],
     handover: {
       responsibilities: [
