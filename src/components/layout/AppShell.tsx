@@ -114,7 +114,7 @@ export function AppShell({ view, children }: { view: View; children: ReactNode }
           )}
           {children}
           <footer className="mt-12 flex flex-col gap-2 border-t border-slate-200 py-6 text-[11px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-            <span>Handover Hub · {society}</span>
+            <span>Handover Hub · {society} · Demonstration workspace (details adapted, contact details removed)</span>
             <span>Knowledge carried forward</span>
           </footer>
         </div>

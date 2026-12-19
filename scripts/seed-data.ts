@@ -1,7 +1,9 @@
-// Demo workspace for the Claude Builder Club Partnerships & Outreach role, based on the club's
-// onboarding document (2 Oct 2026). Partner names, deals and rules come from that document.
-// Personal contact details (emails, phone numbers, handles) are deliberately left out: the repo is
-// public and the site allows sign-ups. People are referred to by role or first name + initial.
+// Demonstration workspace for the Claude Builder Club Partnerships & Outreach role.
+// Real (adapted from the club's onboarding document, 2 Oct 2026): partner names, deals, outreach rules,
+// decisions and lessons, and four committee members referred to by first name + initial.
+// Removed: every personal contact detail (partner contacts' names, emails, phone numbers, handles).
+// Fictional: all emails (@cbc.example), the other committee names, test accounts, tasks, due dates,
+// check-ins and messages. The repo is public and the site allows sign-ups, so nothing private belongs here.
 // Dates are relative to when the seed runs, so stale flags and due dates stay meaningful.
 
 const DAY = 86_400_000;

@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { Button, ErrorNote, Icon, Input, Select } from '@/components/ui';
 import { listRoleOptions } from '@/lib/api';
-import { SOCIETY_NAME } from '@/lib/config';
+import { DEMO_NOTICE, SOCIETY_NAME } from '@/lib/config';
 import { useAuth } from './AuthProvider';
 
 type Mode = 'sign-in' | 'sign-up';
@@ -69,7 +69,7 @@ export function AuthPage() {
             Role guides, onboarding checklists, contacts with owners, a shared task tracker, a decision log and a named buddy, all in one place.
           </p>
         </div>
-        <p className="text-[11px] text-slate-500">All workspace data is fictional.</p>
+        <p className="max-w-md text-[11px] leading-5 text-slate-500">{DEMO_NOTICE}</p>
       </aside>
 
       <main className="grid place-items-center p-4 sm:p-8">
@@ -126,6 +126,7 @@ export function AuthPage() {
               {mode === 'sign-in' ? 'Create an account' : 'Sign in'}
             </button>
           </p>
+          <p className="mt-8 text-center text-[11px] leading-5 text-slate-400 lg:hidden">{DEMO_NOTICE}</p>
         </div>
       </main>
     </div>
